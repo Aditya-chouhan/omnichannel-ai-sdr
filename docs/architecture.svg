@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <style>
+      .bg { fill: #FAF7F2; }
+      .card { fill: #FFFFFF; stroke: #E8E2DA; stroke-width: 1.5; rx: 14; }
+      .accent-card { fill: #FDF0EB; stroke: #D97757; stroke-width: 1.5; rx: 14; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; fill: #1F1E1D; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; fill: #6E675F; }
+      .pill { font-family: "SF Mono", Menlo, monospace; font-size: 11px; font-weight: 600; fill: #D97757; }
+      .arrow { stroke: #9E958C; stroke-width: 1.75; fill: none; marker-end: url(#head); }
+    </style>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#9E958C" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="440" rx="18" />
+
+  <!-- Column 1: Inbound Webhooks -->
+  <rect class="card" x="28" y="34" width="210" height="82" />
+  <text class="title" x="44" y="64">Email Webhooks</text>
+  <text class="sub" x="44" y="84">Resend · Smartlead · Instantly</text>
+  <text class="pill" x="44" y="102">POST /webhooks/{provider}</text>
+
+  <rect class="card" x="28" y="138" width="210" height="82" />
+  <text class="title" x="44" y="168">LinkedIn Webhooks</text>
+  <text class="sub" x="44" y="188">Unipile · HeyReach</text>
+  <text class="pill" x="44" y="206">HMAC-SHA256 + Idempotent</text>
+
+  <rect class="card" x="28" y="242" width="210" height="82" />
+  <text class="title" x="44" y="272">WhatsApp Cloud API</text>
+  <text class="sub" x="44" y="292">Meta Inbound Messages</text>
+  <text class="pill" x="44" y="310">Auto-Pause Sequences</text>
+
+  <rect class="card" x="28" y="344" width="210" height="66" />
+  <text class="title" x="44" y="372">Bulk CSV / JSONL</text>
+  <text class="sub" x="44" y="392">Cross-Channel Deduplication</text>
+
+  <!-- Arrows to Core Engine -->
+  <path class="arrow" d="M 238 75 L 306 148" />
+  <path class="arrow" d="M 238 179 L 306 179" />
+  <path class="arrow" d="M 238 283 L 306 210" />
+  <path class="arrow" d="M 238 377 L 306 245" />
+
+  <!-- Column 2: Core State Machine & Triage -->
+  <rect class="accent-card" x="310" y="34" width="320" height="196" />
+  <text class="title" x="330" y="66">Unified Lead &amp; Sequence Engine</text>
+  <text class="sub" x="330" y="90">• 1 Canonical Lead + Thread (SQLite)</text>
+  <text class="sub" x="330" y="112">• Reply on ANY channel pauses sequences</text>
+  <text class="sub" x="330" y="134">• Global DNC + Hard-Bounce suppression</text>
+  <text class="sub" x="330" y="156">• Corporate Domain Cooling + Daily Caps</text>
+  <text class="sub" x="330" y="178">• Fail-closed {{token}} placeholder guard</text>
+  <text class="pill" x="330" y="208">Immutable Audit Events + Idempotency</text>
+
+  <rect class="card" x="310" y="252" width="320" height="158" />
+  <text class="title" x="330" y="284">AI Reply Classifier &amp; Drafter</text>
+  <text class="sub" x="330" y="308">• Opt-out safety pre-check (100% recall)</text>
+  <text class="sub" x="330" y="330">• OpenRouter / OpenAI / Anthropic adapter</text>
+  <text class="sub" x="330" y="352">• Deterministic fallback + 0.70 conf. gate</text>
+  <text class="pill" x="330" y="384">24-Case Eval Benchmark (100% Pass)</text>
+
+  <!-- Arrows to Surfaces -->
+  <path class="arrow" d="M 630 120 L 698 92" />
+  <path class="arrow" d="M 630 180 L 698 212" />
+  <path class="arrow" d="M 630 330 L 698 330" />
+
+  <!-- Column 3: Operator & Agent Surfaces -->
+  <rect class="card" x="702" y="34" width="230" height="112" />
+  <text class="title" x="720" y="66">Operator Console UI</text>
+  <text class="sub" x="720" y="88">Review cross-channel threads,</text>
+  <text class="sub" x="720" y="106">edit drafts, Approve / DNC</text>
+  <text class="pill" x="720" y="128">GET / (Port 8787)</text>
+
+  <rect class="card" x="702" y="164" width="230" height="112" />
+  <text class="title" x="720" y="196">Native MCP Server</text>
+  <text class="sub" x="720" y="218">Claude Code · Codex · Cursor</text>
+  <text class="sub" x="720" y="236">7 JSON-RPC 2.0 queue tools</text>
+  <text class="pill" x="720" y="258">omnichannel-sdr mcp</text>
+
+  <rect class="card" x="702" y="294" width="230" height="116" />
+  <text class="title" x="720" y="326">Guarded Transports</text>
+  <text class="sub" x="720" y="348">DryRun · Webhook (n8n)</text>
+  <text class="sub" x="720" y="366">Resend REST API · HTML Report</text>
+  <text class="pill" x="720" y="390">Zero Runtime Dependencies</text>
+</svg>

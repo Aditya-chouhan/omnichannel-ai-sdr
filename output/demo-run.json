@@ -2,28 +2,34 @@
   "pipeline_summary": {
     "do_not_contact": 1,
     "meeting_booked": 1,
+    "new": 1,
     "waiting_on_prospect": 1
   },
   "pending_queue_count": 0,
+  "sequence_step0_sent": 1,
   "leads": {
     "maya": {
       "stage": "meeting_booked",
       "dnc": false,
+      "sequence_status": "paused_on_reply",
+      "sequence_pause_reason": "Inbound reply on linkedin",
       "thread_length": 3,
       "classified_intent": "meeting_requested"
     },
     "devon": {
       "stage": "waiting_on_prospect",
-      "dnc": false,
-      "thread_length": 3,
-      "classified_intent": "interested"
+      "classified_intent": "referral",
+      "thread_length": 3
     },
     "priya": {
       "stage": "do_not_contact",
       "dnc": true,
-      "dnc_reason": "Auto-DNC on whatsapp reply",
       "classified_intent": "unsubscribe",
       "draft_status": "auto_blocked"
+    },
+    "alex": {
+      "email_bounced": true,
+      "email_send_blocked": true
     }
   }
 }

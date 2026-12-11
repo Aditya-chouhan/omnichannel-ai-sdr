@@ -1,9 +1,11 @@
 # Omnichannel AI SDR
 
-> Unified multi-channel outbound and AI reply triage engine across **Email**, **LinkedIn**, and **WhatsApp** — with global Do-Not-Contact guardrails, sending windows, and a human-in-the-loop approval queue.
+> Unified multi-channel outbound, sequence state machine, and AI reply triage engine across **Email**, **LinkedIn**, and **WhatsApp** — with an Operator Triage Console, native MCP server, and fail-closed compliance guardrails.
 
+[![CI](https://github.com/Aditya-chouhan/omnichannel-ai-sdr/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditya-chouhan/omnichannel-ai-sdr/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-Passing%20(6%2F6)-brightgreen.svg)](tests/test_engine.py)
+[![Tests](https://img.shields.io/badge/Tests-12%2F12%20Passing-brightgreen.svg)](tests/test_engine.py)
+[![Evals](https://img.shields.io/badge/Reply%20Evals-24%2F24%20(100%25%20DNC%20Recall)-brightgreen.svg)](scripts/run_evals.py)
 [![Dependencies](https://img.shields.io/badge/Runtime%20Deps-Zero%20(Stdlib%20Only)-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -13,94 +15,111 @@
 
 Most outbound stacks split a single prospect across four disconnected tools: one sequencer for email, another for LinkedIn, another for WhatsApp, and a CRM that lags behind all three.
 
-When a prospect replies on LinkedIn to an email you sent yesterday:
-- The email sequencer keeps sending follow-ups because it never saw the LinkedIn reply.
-- An unsubscribe on WhatsApp fails to suppress the email sequence.
-- Replies sit uncategorized across three inboxes.
+That fragmentation causes three expensive failure modes:
+1. **The Cross-Channel Double-Pitch**: A prospect replies on LinkedIn, but your email sequencer doesn't know and fires Step 3 tomorrow morning.
+2. **Opt-Out Leaks**: Someone asks to be removed on WhatsApp or replies with a soft opt-out (*"lose my email"*), and your email tool keeps mailing them.
+3. **Domain Carpet-Bombing**: Automated sequences blast five people at the same corporate domain in one afternoon.
 
-**Omnichannel AI SDR** collapses outbound state, reply classification, and human approval into a single SQLite-backed state machine with zero external runtime dependencies.
+**Omnichannel AI SDR** collapses lead identity, cross-channel sequences, reply triage, webhook ingestion, and human approval into a single SQLite-backed state machine with **zero external runtime dependencies**.
 
----
-
-## Architecture
-
-```mermaid
-flowchart TD
-    subgraph Ingestion ["Multi-Channel Inbound"]
-        E[Email Reply] --> Norm[Normalize to Unified Lead]
-        L[LinkedIn DM] --> Norm
-        W[WhatsApp Message] --> Norm
-    end
-
-    Norm --> Triage["ReplyClassifier (Intent + Confidence + Channel Draft)"]
-
-    Triage -->|UNSUBSCRIBE| DNC["Global DNC Circuit Breaker (All Channels Blocked)"]
-    Triage -->|INTERESTED / MEETING / OBJECTION / OOO| Queue["Action Required Approval Queue"]
-
-    Queue -->|Human Approves / Edits| Guard["Guardrails: DNC Check + UTC Window + Daily Cap"]
-    Queue -->|Human Rejects| Snooze["Stage -> SNOOZED"]
-    Guard --> Dispatch["Channel-Native Outbound Dispatch"]
-```
+![Omnichannel AI SDR Architecture](docs/architecture.svg)
 
 ---
 
-## Core Capabilities
+## Core Engineering Guarantees
 
-1. **Unified Lead & Thread Identity (`SDRStore`)**
-   - Deduplicates prospects across `email`, `linkedin_url`, and `whatsapp_number` into one canonical `Lead` record and chronological `Message` thread.
-2. **AI Reply Triage & Channel-Native Drafting (`ReplyClassifier`)**
-   - Classifies replies into `INTERESTED`, `MEETING_REQUESTED`, `OBJECTION`, `NOT_NOW`, `OUT_OF_OFFICE`, `UNSUBSCRIBE`, or `UNCLEAR`.
-   - Plugs into any custom LLM callback (`llm_fn`) while shipping with a deterministic zero-latency rule engine out of the box.
-3. **Human-in-the-Loop Approval Gate**
-   - Inbound replies move the lead to `ACTION_REQUIRED` and stage a `DraftAction` (`PENDING_APPROVAL`). Nothing sends autonomously without explicit `approve_draft()`.
-4. **Global DNC Circuit Breaker & Channel Guardrails**
-   - An `UNSUBSCRIBE` on any channel immediately marks the lead `DO_NOT_CONTACT` across **all** channels and blocks future sends with `GuardrailViolation`.
-   - Enforces per-channel UTC sending windows and daily send caps (`EMAIL: 50/day`, `LINKEDIN: 25/day`, `WHATSAPP: 40/day` by default).
+| Invariant / Capability | Implemented Mechanism |
+|---|---|
+| **Unified Lead & Thread Identity** | Deduplicates `email`, `linkedin_url`, and `whatsapp_number` into one canonical `Lead` + chronological `Message` thread in `SDRStore`. |
+| **Reply-Pauses-Sequence** | Any inbound reply on Email, LinkedIn, or WhatsApp immediately transitions all `ACTIVE` sequence enrollments for that lead to `PAUSED_ON_REPLY`. |
+| **Global DNC Circuit Breaker** | Deterministic opt-out pre-check (100% recall on 24-case eval) locks `DO_NOT_CONTACT` across all 3 channels and stops enrollments (`STOPPED_DNC`). |
+| **Hard-Bounce Suppression** | `EMAIL_BOUNCED` webhooks from Resend, Smartlead, or Instantly set `email_bounced=True`, blocking future email sends while preserving LinkedIn/WhatsApp. |
+| **Corporate Domain Cooling** | Enforces `max_daily_per_domain` (default `2/day`) on corporate domains while exempting freemail (`gmail.com`, `outlook.com`, etc.). |
+| **Idempotency & Token Guard** | Deduplicates duplicate webhook deliveries (`provider_event_id`) and blocks outbound sends containing unresolved `{{tokens}}` or `[INSERT]` placeholders. |
+| **Multi-Provider LLM + Fallback** | Supports **OpenRouter**, **OpenAI**, and **Anthropic** via `urllib.request`, wrapped in `<inbound_reply>` prompt-injection delimiters + a `0.70` confidence gate. |
+| **Human-in-the-Loop Approval** | Inbound replies stage a `DraftAction` in `ACTION_REQUIRED`. Nothing sends autonomously without explicit approval via Console, CLI, or MCP. |
 
 ---
 
-## Quickstart
+## Quickstart (Zero Dependencies)
 
 ```bash
 git clone https://github.com/Aditya-chouhan/omnichannel-ai-sdr.git
 cd omnichannel-ai-sdr
 
-# Run the end-to-end multi-channel simulation
+# 1. Run end-to-end simulation (sequences, cross-channel pause, bounce, DNC)
 python3 -m omnichannel_sdr demo
 
-# Run the unit test suite
+# 2. Run the 12-test unit & integration suite
 python3 -m unittest discover -s tests -v
+
+# 3. Run the 24-case adversarial reply triage benchmark
+python3 scripts/run_evals.py
+
+# 4. Generate a portable HTML audit report
+python3 -m omnichannel_sdr report --out docs/demo-report.html
 ```
-
-### Sample Output (`output/demo-run.json`)
-
-In the included demo:
-- **Maya Lin** receives an **Email**, replies on **LinkedIn** requesting a call, gets classified as `meeting_requested`, and moves to `meeting_booked` after approval.
-- **Devon Brooks** replies on **LinkedIn** (`interested`), gets a channel-native draft approved, and moves to `waiting_on_prospect`.
-- **Priya Nair** replies `"remove me"` on **WhatsApp**, triggering the global `do_not_contact` circuit breaker (`auto_blocked`).
 
 ---
 
-## Project Structure
+## Operator Triage Console & Webhook Server
 
-```text
-omnichannel-ai-sdr/
-├── omnichannel_sdr/
-│   ├── __init__.py
-│   ├── __main__.py
-│   ├── models.py        # Lead, Message, DraftAction, ChannelPolicy, PipelineStage
-│   ├── classifier.py    # ReplyClassifier (LLM-pluggable + deterministic fallback)
-│   ├── store.py         # SQLite persistence & daily send log
-│   ├── engine.py        # OmnichannelSDREngine + GuardrailViolation enforcement
-│   └── cli.py           # CLI + deterministic demo runner
-├── tests/
-│   └── test_engine.py   # 6 unit tests covering dedup, triage, DNC, caps, and demo
-├── output/
-│   └── demo-run.json    # Committed deterministic demo output
-├── pyproject.toml
-├── LICENSE
-└── README.md
+Launch the zero-dependency HTTP server and interactive Operator Console:
+
+```bash
+python3 -m omnichannel_sdr --db sdr.db serve --host 127.0.0.1 --port 8787
 ```
+
+Open `http://127.0.0.1:8787/` to inspect unified cross-channel threads, review AI intent + confidence + reasoning, edit proposed replies, and click **Approve & Send**, **Snooze**, or **Global DNC**.
+
+### Supported Native Webhook Endpoints
+Set `SDR_WEBHOOK_SECRET` to enforce `X-Hub-Signature-256` HMAC-SHA256 verification:
+
+- `POST /webhooks/resend` — Resend inbound replies & `email.bounced`
+- `POST /webhooks/smartlead` — Smartlead `EMAIL_REPLY` & `EMAIL_BOUNCE`
+- `POST /webhooks/instantly` — Instantly `reply_received` & `email_bounced`
+- `POST /webhooks/unipile` — Unipile LinkedIn DMs
+- `POST /webhooks/heyreach` — HeyReach LinkedIn message replies
+- `POST /webhooks/whatsapp` — Meta WhatsApp Cloud API inbound messages
+
+---
+
+## Native MCP Server (Claude Code / Codex / Cursor)
+
+Work the `ACTION_REQUIRED` queue directly from your AI coding assistant over `stdio` JSON-RPC 2.0:
+
+```json
+{
+  "mcpServers": {
+    "omnichannel-sdr": {
+      "command": "python3",
+      "args": ["-m", "omnichannel_sdr", "--db", "/path/to/sdr.db", "mcp"]
+    }
+  }
+}
+```
+
+Exposed MCP tools: `list_action_required`, `get_lead_thread`, `approve_draft`, `reject_draft`, `mark_dnc`, `ingest_reply`, and `pipeline_stats`.
+
+---
+
+## Bulk Import & Docker
+
+```bash
+# Bulk import leads from CSV or JSONL with automatic cross-channel deduplication
+python3 -m omnichannel_sdr --db sdr.db import-leads examples/leads.csv
+
+# Or run containerized
+docker build -t omnichannel-ai-sdr .
+docker run -p 8787:8787 -v sdr_data:/data omnichannel-ai-sdr
+```
+
+---
+
+## Trust Boundaries (What Runs Locally vs. Live)
+
+- **Default Safe Mode**: Without API keys (`OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `RESEND_API_KEY`), the engine runs deterministically using `DryRunTransport` and the rule-based triage engine — it makes zero external network calls and sends no live messages.
+- **Live Mode**: Setting `RESEND_API_KEY` or wiring `WebhookTransport` enables live outbound dispatch after human approval; setting an LLM key enables live model classification while preserving the deterministic opt-out safety pre-check.
 
 ---
 

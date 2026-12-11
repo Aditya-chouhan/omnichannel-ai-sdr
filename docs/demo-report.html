@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Omnichannel AI SDR — Execution Audit Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: #FAF7F2; color: #1F1E1D; margin: 0; padding: 36px 24px; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    .sub { color: #6E675F; margin-bottom: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat, .card { background: #FFF; border: 1px solid #E8E2DA; border-radius: 16px; padding: 18px 20px; }
+    .stat-val { font-size: 26px; font-weight: 700; color: #D97757; }
+    .stat-lbl { font-size: 12px; color: #6E675F; text-transform: uppercase; }
+    .cards { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .meta { font-size: 13px; color: #6E675F; margin-bottom: 4px; }
+    .stage, .flag, .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FDF0EB; color: #D97757; }
+    .flag.red { background: #FEE2E2; color: #B91C1C; margin-left: 6px; }
+    .flag.amber { background: #FEF3C7; color: #B45309; margin-left: 6px; }
+    .thread { background: #FAF7F2; border: 1px solid #E8E2DA; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .msg { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #E8E2DA; }
+    .msg:last-child { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; background: #FFF; border: 1px solid #E8E2DA; border-radius: 14px; overflow: hidden; font-size: 12px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E8E2DA; }
+    th { background: #F4EFE6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Omnichannel AI SDR — Audit Report</h1>
+    <div class="sub">Synthetic end-to-end simulation proving cross-channel sequence auto-pause, bounce suppression, and global DNC.</div>
+    <div class="stats"><div class="stat"><div class="stat-val">1</div><div class="stat-lbl">do_not_contact</div></div><div class="stat"><div class="stat-val">1</div><div class="stat-lbl">meeting_booked</div></div><div class="stat"><div class="stat-val">1</div><div class="stat-lbl">new</div></div><div class="stat"><div class="stat-val">1</div><div class="stat-lbl">waiting_on_prospect</div></div></div>
+    <section class="cards">
+            <article class="card">
+              <div class="card-top">
+                <div>
+                  <h3>Maya Lin</h3>
+                  <div class="meta">VP Revenue Operations @ Acme Cloud</div>
+                  <div class="meta">maya.lin@acmecloud.io</div>
+                </div>
+                <div>
+                  <span class="stage">meeting_booked</span>
+                  
+                </div>
+              </div>
+              <div class="meta">Sequence <code>seq_omni_v1</code>: <strong>paused_on_reply</strong> — Inbound reply on linkedin</div>
+              <div class="thread"><div class="msg"><span class="pill">EMAIL · OUTBOUND</span> <span>Hi Maya — noticed Acme Cloud is scaling outbound...</span></div><div class="msg"><span class="pill">LINKEDIN · INBOUND</span> <span>Saw your email too — looks relevant. Let&#x27;s hop on a call next week, send your calendar.</span></div><div class="msg"><span class="pill">LINKEDIN · OUTBOUND</span> <span>Hi Maya,
+
+Great — you can grab a 15-minute slot that fits your schedule here: https://cal.example.com/intro-15m.
+
+Looking forward to comparing notes on how we can help Acme Cloud.</span></div></div>
+            </article>
+            
+            <article class="card">
+              <div class="card-top">
+                <div>
+                  <h3>Devon Brooks</h3>
+                  <div class="meta">Head of Growth @ VectorLabs</div>
+                  <div class="meta">devon@vectorlabs.ai</div>
+                </div>
+                <div>
+                  <span class="stage">waiting_on_prospect</span>
+                  
+                </div>
+              </div>
+              
+              <div class="thread"><div class="msg"><span class="pill">LINKEDIN · OUTBOUND</span> <span>Devon — saw your post on multi-channel reply routing at VectorLabs.</span></div><div class="msg"><span class="pill">LINKEDIN · INBOUND</span> <span>Not the right person — please reach out to Sarah in RevOps.</span></div><div class="msg"><span class="pill">LINKEDIN · OUTBOUND</span> <span>Appreciate the pointer, Devon. I&#x27;ll reach out to them directly and won&#x27;t crowd your inbox further.</span></div></div>
+            </article>
+            
+            <article class="card">
+              <div class="card-top">
+                <div>
+                  <h3>Priya Nair</h3>
+                  <div class="meta">CRO @ FinScale</div>
+                  <div class="meta">priya@finscale.com</div>
+                </div>
+                <div>
+                  <span class="stage">do_not_contact</span>
+                  <span class="flag red">DNC</span>
+                </div>
+              </div>
+              
+              <div class="thread"><div class="msg"><span class="pill">WHATSAPP · OUTBOUND</span> <span>Hi Priya, quick note following up on our FinScale outbound audit.</span></div><div class="msg"><span class="pill">WHATSAPP · INBOUND</span> <span>Please remove me from this list and do not contact me again.</span></div></div>
+            </article>
+            
+            <article class="card">
+              <div class="card-top">
+                <div>
+                  <h3>Alex Chen</h3>
+                  <div class="meta">Head of Sales @ BouncedCorp</div>
+                  <div class="meta">alex.chen@bouncedcorp.io</div>
+                </div>
+                <div>
+                  <span class="stage">new</span>
+                  <span class="flag amber">EMAIL BOUNCED</span>
+                </div>
+              </div>
+              
+              <div class="thread"><div class="meta">No messages recorded.</div></div>
+            </article>
+            </section>
+    <h2 style="font-size:18px; margin-bottom:10px;">Immutable Audit Trail</h2>
+    <table>
+      <thead><tr><th>Timestamp</th><th>Event</th><th>Lead</th><th>Actor</th><th>Details</th></tr></thead>
+      <tbody><tr><td>2026-12-11T16:03:36+00:00</td><td><code>DRAFT_APPROVED</code></td><td>lead_9db8d49a28</td><td>operator</td><td><code>{&#x27;draft_id&#x27;: &#x27;draft_9d9dffe8b3&#x27;, &#x27;next_stage&#x27;: &#x27;waiting_on_prospect&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>OUTBOUND_SENT</code></td><td>lead_9db8d49a28</td><td>engine</td><td><code>{&#x27;channel&#x27;: &#x27;linkedin&#x27;, &#x27;message_id&#x27;: &#x27;msg_9b91d89455&#x27;, &#x27;provider&#x27;: None}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>DRAFT_APPROVED</code></td><td>lead_c6867cb23d</td><td>operator</td><td><code>{&#x27;draft_id&#x27;: &#x27;draft_dc0cdb4a96&#x27;, &#x27;next_stage&#x27;: &#x27;meeting_booked&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>OUTBOUND_SENT</code></td><td>lead_c6867cb23d</td><td>engine</td><td><code>{&#x27;channel&#x27;: &#x27;linkedin&#x27;, &#x27;message_id&#x27;: &#x27;msg_7bffc54741&#x27;, &#x27;provider&#x27;: None}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>DNC_TRIGGERED</code></td><td>lead_793a0b8bf4</td><td>classifier</td><td><code>{&#x27;channel&#x27;: &#x27;whatsapp&#x27;, &#x27;draft_id&#x27;: &#x27;draft_82cf60572e&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>REPLY_TRIAGED</code></td><td>lead_9db8d49a28</td><td>classifier</td><td><code>{&#x27;channel&#x27;: &#x27;linkedin&#x27;, &#x27;intent&#x27;: &#x27;referral&#x27;, &#x27;confidence&#x27;: 0.91, &#x27;draft_id&#x27;: &#x27;draft_9d9dffe8b3&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>REPLY_TRIAGED</code></td><td>lead_c6867cb23d</td><td>classifier</td><td><code>{&#x27;channel&#x27;: &#x27;linkedin&#x27;, &#x27;intent&#x27;: &#x27;meeting_requested&#x27;, &#x27;confidence&#x27;: 0.94, &#x27;draft_id&#x27;: &#x27;draft_dc0cdb4a96&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>SEQUENCE_PAUSED_ON_REPLY</code></td><td>lead_c6867cb23d</td><td>engine</td><td><code>{&#x27;channel&#x27;: &#x27;linkedin&#x27;, &#x27;paused_enrollments&#x27;: 1}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>GUARDRAIL_BLOCKED</code></td><td>lead_08d213314d</td><td>engine</td><td><code>{&#x27;reason&#x27;: &#x27;email_bounced&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>EMAIL_BOUNCED</code></td><td>lead_08d213314d</td><td>smartlead</td><td><code>{&#x27;reason&#x27;: &#x27;550 5.1.1 User Unknown&#x27;, &#x27;email&#x27;: &#x27;alex.chen@bouncedcorp.io&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>OUTBOUND_SENT</code></td><td>lead_793a0b8bf4</td><td>engine</td><td><code>{&#x27;channel&#x27;: &#x27;whatsapp&#x27;, &#x27;message_id&#x27;: &#x27;msg_4015918e56&#x27;, &#x27;provider&#x27;: None}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>OUTBOUND_SENT</code></td><td>lead_9db8d49a28</td><td>engine</td><td><code>{&#x27;channel&#x27;: &#x27;linkedin&#x27;, &#x27;message_id&#x27;: &#x27;msg_355b0df9a7&#x27;, &#x27;provider&#x27;: None}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>OUTBOUND_SENT</code></td><td>lead_c6867cb23d</td><td>engine</td><td><code>{&#x27;channel&#x27;: &#x27;email&#x27;, &#x27;message_id&#x27;: &#x27;msg_0e1f454262&#x27;, &#x27;provider&#x27;: None}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>SEQUENCE_ENROLLED</code></td><td>lead_c6867cb23d</td><td>system</td><td><code>{&#x27;sequence_id&#x27;: &#x27;seq_omni_v1&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>LEAD_REGISTERED</code></td><td>lead_08d213314d</td><td>system</td><td><code>{&#x27;company&#x27;: &#x27;BouncedCorp&#x27;, &#x27;email&#x27;: &#x27;alex.chen@bouncedcorp.io&#x27;, &#x27;linkedin&#x27;: &#x27;https://linkedin.com/in/alexchen-ops&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>LEAD_REGISTERED</code></td><td>lead_793a0b8bf4</td><td>system</td><td><code>{&#x27;company&#x27;: &#x27;FinScale&#x27;, &#x27;email&#x27;: &#x27;priya@finscale.com&#x27;, &#x27;linkedin&#x27;: None}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>LEAD_REGISTERED</code></td><td>lead_9db8d49a28</td><td>system</td><td><code>{&#x27;company&#x27;: &#x27;VectorLabs&#x27;, &#x27;email&#x27;: &#x27;devon@vectorlabs.ai&#x27;, &#x27;linkedin&#x27;: &#x27;https://linkedin.com/in/devonbrooks&#x27;}</code></td></tr><tr><td>2026-12-11T16:03:36+00:00</td><td><code>LEAD_REGISTERED</code></td><td>lead_c6867cb23d</td><td>system</td><td><code>{&#x27;company&#x27;: &#x27;Acme Cloud&#x27;, &#x27;email&#x27;: &#x27;maya.lin@acmecloud.io&#x27;, &#x27;linkedin&#x27;: &#x27;https://linkedin.com/in/mayalin&#x27;}</code></td></tr></tbody>
+    </table>
+  </div>
+</body>
+</html>

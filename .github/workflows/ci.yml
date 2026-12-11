@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Bytecode compilation check
+        run: python3 -m compileall -q omnichannel_sdr tests scripts
+
+      - name: Run unit and integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run adversarial reply triage evals
+        run: python3 scripts/run_evals.py
+
+      - name: Run end-to-end demo and HTML audit report
+        run: |
+          python3 -m omnichannel_sdr demo --out /tmp/demo-run.json
+          python3 -m omnichannel_sdr report --out /tmp/demo-report.html
