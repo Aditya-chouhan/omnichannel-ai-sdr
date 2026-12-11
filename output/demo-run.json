@@ -1,0 +1,29 @@
+{
+  "pipeline_summary": {
+    "do_not_contact": 1,
+    "meeting_booked": 1,
+    "waiting_on_prospect": 1
+  },
+  "pending_queue_count": 0,
+  "leads": {
+    "maya": {
+      "stage": "meeting_booked",
+      "dnc": false,
+      "thread_length": 3,
+      "classified_intent": "meeting_requested"
+    },
+    "devon": {
+      "stage": "waiting_on_prospect",
+      "dnc": false,
+      "thread_length": 3,
+      "classified_intent": "interested"
+    },
+    "priya": {
+      "stage": "do_not_contact",
+      "dnc": true,
+      "dnc_reason": "Auto-DNC on whatsapp reply",
+      "classified_intent": "unsubscribe",
+      "draft_status": "auto_blocked"
+    }
+  }
+}
